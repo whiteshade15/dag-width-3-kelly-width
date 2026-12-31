@@ -27,18 +27,23 @@ no edge goes from Y to X∖Y. A union of sets closed in X is closed in X, and Y[
 c ∈ X[w] such that X[w]∖{c} is k-winning. Such a c is called *valid* for X[w]. The empty set is k-winning. Clearly a set
 closed in a k-winning set is k-winning.
 
-**Fact 1.** If DAG-width(G) ≤ k then V(G) is k-winning. (The converse is also true, by lifting and placing cops: "place a valid cop, lift the cops outside
-N of the robber's region" is a robber-monotone strategy using at most (k−1)+1 cops.)
+**Fact 1.** DAG-width(G) ≤ k if and only if V(G) is k-winning.
 
-*Proof.* DAG-width ≤ k gives a robber-monotone winning strategy for k cops [S: Berwanger, Dawar, Hunter, Kreutzer, Obdržálek, as stated in arXiv:2612.21226,
-Section 2, which we read]. Consider a position (X,v) of a play following it (every vertex of the robber's region is itself a possible position of the robber), with region R = Reach(v) in G−X, and the next cop set Y. We have N(R) ⊆ X. If some
+*Proof.* DAG-width(G) is the minimum number of cops that have a robber-monotone winning strategy on G [S: Berwanger, Dawar, Hunter, Kreutzer, Obdržálek, Lemma 15 and Theorem 16, as stated in arXiv:2612.21226,
+Section 2, which we read].
+
+*Converse direction.* Let V(G) be k-winning. Start with no cops. Suppose the cops are on X, the robber is at v, and his region R = Reach(v) in G−X has |N(R)| ≤ k−1 and a valid cop c; at the start X = ∅, R = V(G)[v] and N(R) = ∅. The cops move to Y = N(R) ∪ {c},
+which has at most k vertices. As N(R) ⊆ X and c ∉ X, we have X∩Y = N(R), so the robber stays in R during the move. If he goes to w, his new region is (R∖c)[w], a proper subset of R. As R∖c is k-winning, this region again has at most k−1 out-neighbours and a valid cop.
+So the regions shrink strictly at every move: the strategy is robber-monotone, and it wins.
+
+*Forward direction.* Let DAG-width(G) ≤ k and take a robber-monotone winning strategy for k cops. Consider a position (X,v) of a play following it (every vertex of the robber's region is itself a possible position of the robber), with region R = Reach(v) in G−X, and the next cop set Y. We have N(R) ⊆ X. If some
 u ∈ N(R) were not in Y, the robber could move to u, and u would be reachable from u in G−Y but not from v in G−X, against
 monotonicity. So N(R) ⊆ Y. If Y ∩ R = ∅, the robber may stay at v and its region is again R; as the strategy wins, this cannot go on
 for ever, so at some point Y ∩ R ≠ ∅, and |N(R) ∪ (Y∩R)| ≤ k. Place the vertices of Y∩R one at a time: each region R' met
 on the way that still contains an unplaced vertex y of Y∩R has N(R') ⊆ N(R) ∪ (placed vertices), so |N(R')| ≤ k−1, and y is
 used as the next c for R'. A region containing no unplaced vertex of Y is exactly the region of the robber at the position (Y,·). By
-induction along the (finite) tree of plays, all regions are k-winning. In the first position the same argument applies with
-R = V(G)[v] and N(R) = ∅. ∎
+induction along the (finite) tree of plays, all regions are k-winning. For the first cop set Y, chosen before the robber appears,
+the same argument applies with X = ∅, R = V(G)[v] and N(R) = ∅, for every v. ∎
 
 **Kelly-width.** Kelly-width(G) is the strong (∞,→)-colouring number [S: Hunter–Kreutzer and Meister–Telle–Vatshelle, as stated in
 arXiv:2612.21226, which we read]. In elimination form: eliminate the vertices one by one. A vertex is *dead* once eliminated, *live* before. For a dead set D
@@ -153,10 +158,13 @@ Indices are modulo 3. Let W have the 12 vertices s_i, a_i, u_i, v_i (i = 0,1,2) 
 
 > **Theorem 2.** W is strongly connected, DAG-width(W) = 4 and Kelly-width(W) = 5.
 
-*DAG-width ≤ 4.* We show that V(W) is 4-winning (converse part of Fact 1). First take s_0, s_1, s_2 as cops, one after the other; the regions met have at most 3 out-neighbours outside. Every region is then a set X[w] with X = V(W)∖{s_0,s_1,s_2} and N(X[w]) ⊆ {s_0,s_1,s_2}.
+*Strong connectivity.* s_0 → every other vertex; u_i, v_i → a_i; a_0 → a_1 → a_2 → s_0; s_1, s_2 → s_0.
+
+*DAG-width ≤ 4.* We show that V(W) is 4-winning (converse part of Fact 1). First take s_0, s_1, s_2 as cops, one after the other. The cycle a_0 → a_1 → a_2 → a_0 reaches every s_j, each u_i and v_i has an edge to it, and each s_j not yet taken reaches everything. So V(W), V(W)∖{s_0} and V(W)∖{s_0,s_1}
+are each a single region, with N = ∅, {s_0} and {s_0,s_1}, and the next s_j lies in it. After that, every region is a set X[w] with X = V(W)∖{s_0,s_1,s_2} and N(X[w]) ⊆ {s_0,s_1,s_2}.
 Choose the next cop as follows.
 
-* w = a_j: X[w] = {a_0,a_1,a_2}. By symmetry take a_0. The region of a_1 is {a_1,a_2} with N = {s_2,s_0,a_0}; the region of a_2 is {a_2} with N = {s_0,a_0}. In the first, take a_1 next; what is left is {a_2}, again with N = {s_0,a_0}.
+* w = a_j: X[w] = {a_0,a_1,a_2}. Take a_0 (or any other a_i, by the automorphism that adds 1 to all indices). The region of a_1 is {a_1,a_2} with N = {s_2,s_0,a_0}; the region of a_2 is {a_2} with N = {s_0,a_0}. In the first, take a_1 next; what is left is {a_2}, again with N = {s_0,a_0}.
 * w ∈ {u_i,v_i}: X[w] = {u_i,v_i,a_0,a_1,a_2}. Take a_i. The region of u_i or v_i is {u_i,v_i,a_{i−1}} with N = {s_i,a_i}, because a_{i−1} → s_i, a_i. The robber can also be at a_{i+1}, with region {a_{i+1},a_{i−1}} and N = {s_{i+2},s_i,a_i}, or at a_{i−1}, with region {a_{i−1}} and N = {s_i,a_i};
   these two are handled as above. In {u_i,v_i,a_{i−1}} take u_i, then v_i: the regions are {v_i,a_{i−1}} with N = {s_i,a_i,u_i} and {a_{i−1}} with N = {s_i,a_i}.
 
@@ -168,7 +176,10 @@ So a_i is live and is the one more, so a_{i−1} is dead. Writing t for eliminat
 
 *Kelly-width ≤ 5.* Eliminate the six vertices u_i, v_i, then the a_i, then the s_i. Each u_i, v_i sees at most s_i, a_i, a_{i−1} and its partner. Then a_0 sees s_1, a_1; a_1 sees s_2, a_2; a_2 sees s_0, s_1, s_2 (through a_0 and a_1); each s_i sees at most two others.
 
-*DAG-width ≥ 4.* By Theorem 1. ∎ The four values are also confirmed by exact computation (`check.sh`).
+*DAG-width ≥ 4.* This follows from Theorem 1 and Kelly-width(W) ≥ 5. Here is also a direct proof, which uses only Fact 1. Suppose V(W) is 3-winning. If C has at most 2 vertices, some s_j is not in C, and its region in V(W)∖C is all of V(W)∖C. So, taking valid cops three times from V(W),
+we get a set C of 3 vertices with V(W)∖C 3-winning. If some s_j ∉ C, its region is V(W)∖C and N = C has 3 elements. If C = {s_0,s_1,s_2}, the region of a_0 is {a_0,a_1,a_2} and N = {s_0,s_1,s_2}. Both contradict |N| ≤ 2. ∎
+
+Both values (4 and 5) are also confirmed by exact computation (`check.sh`).
 
 ## 4. Checks
 
@@ -185,8 +196,8 @@ A computation is not a proof of Theorem 1; it tests the written argument.
 
 * Dependencies: the cop characterisation of DAG-width and the elimination characterisation of Kelly-width [S, above]. If either were misquoted, both theorems would need restating.
 * Most fragile step: Claim 1 and the sub-case e ∈ Z of (B).
-* Review: a separate AI agent checked every step and wrote its own programs. It found no error in the proof of Theorem 1; it found a gap in the first version of the strategy for DAG-width(W) ≤ 4 (a robber position was forgotten), repaired above.
-  Its search over about 535,000 edge-maximal digraphs of DAG-width ≤ 3 with 6 to 12 vertices found none of Kelly-width 4. No human specialist has reviewed this text.
+* Review: a separate AI agent checked every step and wrote its own programs. It found no error in the proof of Theorem 1; it found a gap in the first version of the strategy for DAG-width(W) ≤ 4 (a robber position was forgotten), repaired above. Its search over about 535,000 edge-maximal digraphs of DAG-width ≤ 3 with 6 to 12 vertices found none of Kelly-width 4.
+  A second separate AI agent then checked Section 1 and the statements and proofs about W, line by line and with its own programs. It did not review Theorem 1 and did not compile `W.lean`. It found no false statement about W, but some small gaps in the writing, and, on re-reading, an error in a newly added proof of the converse of Fact 1; these are repaired above. No human specialist has reviewed this text.
 * Theorem 1 is not formalised in Lean.
 * Prior art: searched arXiv, the web, GitHub code and several repositories of recent answers on 31 December 2026; nothing found. This does not prove novelty.
 * **Open:** is Kelly-width bounded on digraphs of DAG-width 4? We know no digraph of DAG-width 4 and Kelly-width 6.
