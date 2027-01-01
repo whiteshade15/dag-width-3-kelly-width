@@ -13,7 +13,8 @@ Kelly-width k. They ask: *for which k ∈ {3,4} is Kelly-width unbounded on the 
 * **k = 4: still open.** Theorem 2: equality fails there. An explicit strongly connected digraph on 12 vertices has DAG-width 4 and Kelly-width 5. [P]
   We do not know whether Kelly-width is bounded on the class of digraphs of DAG-width 4.
 
-The converse of Theorem 1 is false: some digraphs on 5 vertices have Kelly-width 3 and DAG-width 4 (see `check.sh`). [P, computation]
+The converse of Theorem 1 is false: some digraphs on 5 vertices have Kelly-width 3 and DAG-width 4 (see `check.sh`). [P, computation] This direction is not new: Hunter and Kreutzer
+(*Digraph Measures: Kelly Decompositions, Games, and Orderings*, full version, Corollary 6.9) already give digraphs of DAG-width 4k and Kelly-width 3k for every k ≥ 1. [S: statement read through an automated extraction of the PDF]
 
 Tags: [P] proved here (proof or exact computation); [C] cited from a source we read; [S] cited through another paper.
 
@@ -199,7 +200,10 @@ A computation is not a proof of Theorem 1; it tests the written argument.
 * Review: a separate AI agent checked every step and wrote its own programs. It found no error in the proof of Theorem 1; it found a gap in the first version of the strategy for DAG-width(W) ≤ 4 (a robber position was forgotten), repaired above. Its search over about 535,000 edge-maximal digraphs of DAG-width ≤ 3 with 6 to 12 vertices found none of Kelly-width 4.
   A second separate AI agent then checked Section 1 and the statements and proofs about W, line by line and with its own programs. It did not review Theorem 1 and did not compile `W.lean`. It found no false statement about W, but some small gaps in the writing, and, on re-reading, an error in a newly added proof of the converse of Fact 1; these are repaired above. No human specialist has reviewed this text.
 * Theorem 1 is not formalised in Lean.
-* Prior art: searched arXiv, the web, GitHub code and several repositories of recent answers on 31 December 2026; nothing found. This does not prove novelty.
+* Prior art: searched on 31 December 2026 and again on 1 January 2027: the web, arXiv, OpenAlex (no work citing arXiv:2612.21226 listed), Semantic Scholar (none listed), Zenodo, GitHub code, repositories, issues and pull requests, and several repositories of recent answers.
+  No proof of Theorem 1 and no digraph of DAG-width 4 and Kelly-width 5 was found. This does not prove novelty. Section 7.4 of Hunter's 2007 thesis, which compares the two measures, could not be read.
+* Closest earlier results: Hunter and Kreutzer, same paper, Theorem 6.10 (Kelly-width k implies DAG-width k for k = 1, 2) and Corollary 6.9 (above); Lee and Park, arXiv:2612.21226 (DAG-width 5, Kelly-width unbounded).
+* Convention: here a nonempty acyclic digraph has DAG-width 1, as in arXiv:2612.21226. Ganian et al., *Are there any good digraph width measures?*, count DAG-width one lower, so their pairs "DAG-width k, Kelly-width k+1" are equal widths here and are not examples like W. [S: statement read through an automated extraction of the PDF]
 * **Open:** is Kelly-width bounded on digraphs of DAG-width 4? We know no digraph of DAG-width 4 and Kelly-width 6.
 
 This work was done with the assistance of an AI system.
